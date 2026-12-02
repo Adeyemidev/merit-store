@@ -5,7 +5,7 @@ import { ShopBrowser } from "@/components/shop/shop-browser";
 
 export const metadata: Metadata = {
   title: "Shop all gear",
-  description: "Original PS5 & PS4 controllers, PlayStation titles, rugged kids pads and gaming gadgets.",
+  description: "Original PS5 & PS4 controllers, PlayStation titles, rugged kids pads, gaming gadgets and Laptos.",
 };
 
 export default function ShopPage() {

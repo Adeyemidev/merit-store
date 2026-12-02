@@ -217,7 +217,7 @@ const seeds: Seed[] = [
     slug: "pad-protective-case",
     name: "Pad Protective Case",
     accent: "Protective Case",
-    tag: "Gadgets",
+    tag: "Laptop",
     kind: "gadget",
     price: 7_500,
     summary: "A chunky protective case that keeps a kids pad safe from bumps and drops.",

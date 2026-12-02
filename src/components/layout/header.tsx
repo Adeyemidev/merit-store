@@ -7,6 +7,7 @@ import { navLinks } from "@/data/site";
 import { useCart } from "@/hooks/use-cart";
 import { Logo } from "./logo";
 
+
 function isActive(href: string, pathname: string): boolean {
   if (href.includes("?")) return false;
   if (href === "/shop") return pathname.startsWith("/shop") || pathname.startsWith("/product");
@@ -22,7 +23,6 @@ export function Header() {
     <header className="border-b border-[#1E1E21] bg-ink">
       <div className="wrap flex h-[104px] items-center justify-between gap-6 max-[900px]:h-[84px]">
         <Logo />
-
         <nav className="flex gap-8 max-[900px]:hidden" aria-label="Main">
           {navLinks.map((link) => (
             <Link

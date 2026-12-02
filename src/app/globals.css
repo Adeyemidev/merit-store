@@ -65,7 +65,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    height: 62px;
+    height: 50px;
     padding: 0 36px;
     border-radius: 999px;
     font: 700 17px var(--font-sans);
@@ -142,7 +142,7 @@
   .nl {
     color: var(--color-muted);
     text-decoration: none;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 500;
     display: flex;
     align-items: center;
@@ -168,14 +168,14 @@
   .cartp {
     display: flex;
     align-items: center;
-    height: 58px;
+    height: 45px;
     padding: 0 26px;
     border-radius: 999px;
     background: var(--color-surface);
     border: 1px solid #27272a;
     color: #fff;
     font-weight: 700;
-    font-size: 17px;
+    font-size: 14px;
     text-decoration: none;
     transition: border-color 0.2s;
   }
@@ -207,7 +207,7 @@
     border: 1px solid rgba(255, 90, 0, 0.5);
     background: rgba(255, 90, 0, 0.08);
     color: var(--color-brand-soft);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.03em;
     text-transform: uppercase;

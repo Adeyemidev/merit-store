@@ -5,7 +5,7 @@ export const site = {
   name: "Merit Multipreneur",
   shortName: "Merit",
   description:
-    "Original PS5 & PS4 controllers, the latest PlayStation titles, rugged learning pads for kids and essential gaming gadgets, delivered fast.",
+    "Original PS5, PS4 & PS3 controllers, the latest PlayStation titles, rugged learning pads for kids, essential gaming gadgets, and Laptops delivered fast.",
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "http://localhost:3000"),
   whatsappNumber: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, ""),
   whatsappLabel: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, "[YOUR WHATSAPP]"),
