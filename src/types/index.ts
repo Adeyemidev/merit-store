@@ -1,4 +1,4 @@
-export type ProductKind = "controller" | "game" | "kids-pad" | "gadget";
+export type ProductKind = "controller" | "game" | "kids-pad" | "laptop" | "adult-tablet";
 
 export type IconName =
   | "check" | "arrow" | "shield" | "bank" | "chat" | "truck" | "pin" | "phone" | "mail"

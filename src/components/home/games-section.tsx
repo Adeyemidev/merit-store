@@ -9,7 +9,7 @@ export function GamesSection() {
         <SectionHeading
           eyebrow="PS5 · PS4"
           title="Latest PlayStation titles."
-          action={{ href: "/shop?category=game", label: "Browse all games →" }}
+          action={{ href: "/shop?category=game", label: "Browse all games ->" }}
         />
         <GenreScroller genres={homeGenres} />
       </div>

@@ -17,7 +17,7 @@ export function Footer() {
           <div className="flex-[0_1_160px]">
             <div className="fh">Shop</div>
             <Link className="fl" href="/shop">Shop All</Link>
-            <Link className="fl" href="/shop?category=controller">Game Accessories</Link>
+            <Link className="fl" href="/shop?category=accessories">Accessories</Link>
             <Link className="fl" href="/shop?category=game">Game Console</Link>
             <Link className="fl" href="/shop?category=adults">Adult Tablet</Link>
             <Link className="fl" href="/shop?category=kids">Kids Tablet</Link>
@@ -34,9 +34,9 @@ export function Footer() {
           </div>
           <div className="flex-[0_1_200px]">
             <div className="fh">Say hello</div>
-            <Link className="fl" href="/about#contact">{site.whatsappLabel}</Link>
-            <Link className="fl" href="/about#contact">{site.email}</Link>
-            <Link className="fl" href="/about#contact">{site.instagram}</Link>
+            <Link className="fl" href="https://wa.me/message/PAKLCVGYTYTUC1">{site.whatsappLabel}</Link>
+            <Link className="fl" href="mailto:Meritmultipreneur1@gmail.com">{site.email}</Link>
+            <Link className="fl" href="https://www.tiktok.com/@meritmultipreneur?_r=1&_t=ZS-9BzTO0ZpJye">{site.tiktok}</Link>
           </div>
         </div>
         <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-[#1E1E21] pt-6 text-[13px] text-[#71717A]">

@@ -1,5 +1,5 @@
 import type { Product } from "@/types";
-import { Controller, GameCase, Headset, Tablet } from "./shapes";
+import { Controller, GameCase, Headset, Tablet, Laptop } from "./shapes";
 
 const SHADOW = "drop-shadow-[0_16px_20px_rgba(0,0,0,.6)]";
 
@@ -41,11 +41,15 @@ export function ProductArt({ product, colors, scale = 1, label = true, className
       );
     case "kids-pad":
       return <Tablet body={product.body} width={210 * scale} className={cls} label={name} />;
-    case "gadget":
-      return product.name.toLowerCase().includes("case") ? (
-        <Tablet body={product.body} rugged width={190 * scale} className={cls} label={name} />
-      ) : (
-        <Headset body={product.body} width={190 * scale} className={cls} label={name} />
-      );
+    case "laptop":
+      if (product.name.toLowerCase().includes("case")) {
+        return <Tablet body={product.body} rugged width={190 * scale} className={cls} label={name} />;
+      }
+      if (product.name.toLowerCase().includes("headset")) {
+        return <Headset body={product.body} width={190 * scale} className={cls} label={name} />;
+      }
+      return <Laptop width={210 * scale} className={cls} label={name} />;
+    case "adult-tablet":
+      return <Tablet body={product.body} width={210 * scale} className={cls} label={name} />;
   }
 }

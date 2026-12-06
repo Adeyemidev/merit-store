@@ -144,3 +144,31 @@ export function GenreCover({ c1, c2, className }: { c1: string; c2: string; clas
     </svg>
   );
 }
+
+
+export function Laptop({ width = 220, className }: ArtProps) {
+  return (
+    <svg viewBox="0 0 300 190" width={width} className={className} aria-hidden="true">
+      <rect x="50" y="8" width="200" height="132" rx="10" fill="#E4E4E7" />
+      <rect x="58" y="16" width="184" height="116" rx="4" fill="#121214" />
+      <circle cx="196" cy="52" r="16" fill="#FF5A00" />
+      <path d="M58 112 Q104 76 140 104 T242 96 V132 H58 Z" fill="#F4F4F5" opacity=".92" />
+      <path d="M58 124 Q112 100 160 120 T242 114 V132 H58 Z" fill="#FF5A00" opacity=".85" />
+      <path d="M20 146 H280 L292 170 Q292 176 284 176 H16 Q8 176 8 170 Z" fill="#C9C9CE" />
+      <rect x="124" y="146" width="52" height="6" rx="3" fill="#A1A1AA" />
+    </svg>
+  );
+}
+
+export function Console({ width = 200, className }: ArtProps) {
+  return (
+    <svg viewBox="0 0 240 260" width={width} className={className} aria-hidden="true">
+      <ellipse cx="120" cy="246" rx="70" ry="9" fill="#000" opacity=".4" />
+      <rect x="70" y="20" width="100" height="214" rx="26" fill="#F4F4F5" />
+      <rect x="92" y="20" width="56" height="214" rx="12" fill="#0A0A0B" />
+      <rect x="116" y="44" width="8" height="150" rx="4" fill="#FF5A00" />
+      <rect x="100" y="204" width="40" height="5" rx="2.5" fill="#2A2A2E" />
+      <circle cx="120" cy="222" r="4" fill="#FF5A00" />
+    </svg>
+  );
+}

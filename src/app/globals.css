@@ -60,7 +60,7 @@
   }
 
   /* Buttons */
-  .btn {
+  /* .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -78,7 +78,28 @@
       border-color 0.2s,
       background 0.2s,
       color 0.2s;
+  } */
+
+    .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 28px;
+    border-radius: 999px;
+    font: 700 15px var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    transition:
+      transform 0.2s,
+      filter 0.2s,
+      border-color 0.2s,
+      background 0.2s,
+      color 0.2s;
   }
+
   .btn:hover {
     transform: translateY(-2px);
   }
@@ -87,7 +108,17 @@
     cursor: not-allowed;
     transform: none;
   }
-  .btn-sm {
+    .btn-sm {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 14px;
+  }
+  .btn-xs {
+    height: 38px;
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  /* .btn-sm {
     height: 54px;
     padding: 0 28px;
     font-size: 16px;
@@ -96,7 +127,7 @@
     height: 48px;
     padding: 0 24px;
     font-size: 15px;
-  }
+  } */
   .btn-block {
     width: 100%;
   }
@@ -218,13 +249,13 @@
     border-radius: 999px;
     background: var(--color-ink);
     color: var(--color-brand-soft);
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
   .over {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;

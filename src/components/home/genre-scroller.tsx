@@ -21,7 +21,7 @@ export function GenreScroller({ genres, radius = 28 }: GenreScrollerProps) {
           <span className="relative self-start rounded-lg bg-ink px-[11px] py-1.5 text-[11px] font-extrabold tracking-[.1em]">
             {g.platform}
           </span>
-          <span className="disp relative text-[32px] leading-none font-black uppercase">{g.name}</span>
+          <span className="disp relative text-[18px] leading-none font-black uppercase">{g.name}</span>
         </Link>
       ))}
     </div>

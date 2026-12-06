@@ -20,7 +20,7 @@ export function SectionHeading({ eyebrow, title, action, tone = "dark", center, 
     >
       <div>
         <div className={cn("over", tone === "light" && "over-ink")}>{eyebrow}</div>
-        <Tag className="disp mt-3.5 text-[clamp(38px,4.6vw,68px)] leading-[.98] font-black uppercase">
+        <Tag className="disp mt-3.5 text-[clamp(20px,4.6vw,34px)] leading-[.98] font-black uppercase">
           {title}
         </Tag>
       </div>
@@ -28,7 +28,7 @@ export function SectionHeading({ eyebrow, title, action, tone = "dark", center, 
         <Link
           href={action.href}
           className={cn(
-            "text-base font-bold no-underline",
+            "text-sm font-medium no-underline",
             tone === "light"
               ? "border-b-[3px] border-brand pb-1 font-extrabold text-ink"
               : "text-brand-soft",

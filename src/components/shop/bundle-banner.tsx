@@ -6,18 +6,18 @@ export function BundleBanner() {
   return (
     <section className="pt-[72px] pb-[104px]">
       <div className="wrap">
-        <div className="relative flex flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[44px] bg-brand p-16 text-ink max-md:p-8">
+        <div className="relative flex flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[44px] bg-brand md:p-12 text-ink max-md:p-8">
           <div aria-hidden="true" className="absolute -top-[110px] -right-20 size-[440px] rounded-full bg-white/18" />
           <div className="relative min-w-0 flex-[1_1_400px]">
             <span className="tag-black">Bundle &amp; save</span>
-            <h2 className="disp mt-6 text-[clamp(40px,5vw,72px)] leading-[.95] font-black uppercase">
+            <h2 className="disp mt-6 text-[clamp(30px,5vw,58px)] leading-[.95] font-black uppercase">
               Controller + game
               <br />+ headset.
             </h2>
-            <p className="mt-5 mb-[30px] max-w-[440px] text-[19px] leading-[1.6] font-medium">
+            <p className="mt-2  mb-[30px] max-w-[440px] text-[15px] leading-[1.6] font-medium">
               Pick three and we&apos;ll sort out a bundle price. Message us on WhatsApp and we&apos;ll build it with you.
             </p>
-            <Button href={whatsappUrl("Hi Merit, I'd like a bundle: controller + game + headset.")} variant="black">
+            <Button size="sm" href={whatsappUrl("Hi Merit, I'd like a bundle: controller + game + headset.")} variant="black">
               Build my bundle
             </Button>
           </div>

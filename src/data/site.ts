@@ -8,11 +8,11 @@ export const site = {
     "Original PS5, PS4 & PS3 controllers, the latest PlayStation titles, rugged learning pads for kids, essential gaming gadgets, and Laptops delivered fast.",
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "http://localhost:3000"),
   whatsappNumber: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, ""),
-  whatsappLabel: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, "[YOUR WHATSAPP]"),
-  phone: env(process.env.NEXT_PUBLIC_PHONE, "[YOUR PHONE]"),
-  email: env(process.env.NEXT_PUBLIC_EMAIL, "[YOUR EMAIL]"),
+  whatsappLabel: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, "Whatsapp"),
+  phone: env(process.env.NEXT_PUBLIC_PHONE, "08134313328"),
+  email: env(process.env.NEXT_PUBLIC_EMAIL, "Email"),
   address: env(process.env.NEXT_PUBLIC_ADDRESS, "[YOUR ADDRESS]"),
-  instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM, "[YOUR INSTAGRAM]"),
+  tiktok: env(process.env.NEXT_PUBLIC_TIKTOK, "Tiktok"),
   bank: {
     name: env(process.env.NEXT_PUBLIC_BANK_NAME, "[YOUR BANK NAME]"),
     accountName: env(process.env.NEXT_PUBLIC_BANK_ACCOUNT_NAME, "[ACCOUNT NAME]"),
@@ -27,11 +27,11 @@ export const site = {
 
 export const navLinks = [
   { href: "/shop", label: "Shop All" },
-  { href: "/shop?category=controller", label: "Game Accessories " },
+  { href: "/shop?category=accessories", label: "Accessories" },
   { href: "/shop?category=game", label: "Game Console" },
   { href: "/kids", label: "Kids Tablet", 
     badge: "AGES 1-6" 
   },
-    { href: "/adult", label: "Adult Tablet" },
+    { href: "/adult-tablet", label: "Adult Tablet" },
   { href: "/about", label: "About" },
 ] as const;

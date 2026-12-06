@@ -21,9 +21,9 @@ export function ProductCard({ product, artHeight = 260 }: ProductCardProps) {
         )}
         <ProductArt product={product} />
       </div>
-      <div className="px-6 pt-[22px] pb-6">
-        <div className="over text-xs">{product.tag}</div>
-        <h3 className="disp mt-2 text-[22px] leading-[1.15] font-extrabold">
+      <div className="px-6 pt-[22px] pb-2">
+        <div className="over text-" style={{fontSize:11}}>{product.tag}</div>
+        <h3 className="disp mt-2 text-[18px] leading-[1.15] font-extrabold">
           <Link
             href={`/product/${product.slug}`}
             className="text-inherit no-underline after:absolute after:inset-0 after:content-['']"
@@ -32,11 +32,11 @@ export function ProductCard({ product, artHeight = 260 }: ProductCardProps) {
           </Link>
         </h3>
         <div className="mt-5 flex items-center justify-between">
-          <span className="disp text-2xl font-extrabold">{formatNaira(product.price)}</span>
+          <span className="disp text-base font-semibold">{formatNaira(product.price)}</span>
           <AddToCartButton
             slug={product.slug}
             colorId={product.defaultColor}
-            className="relative z-10 flex h-11 cursor-pointer items-center rounded-full bg-white px-5 text-sm font-extrabold text-ink transition hover:bg-brand"
+            className="relative z-10 flex h-9 cursor-pointer items-center rounded-full bg-white px-5 text-sm font-medium text-ink transition hover:bg-brand"
           />
         </div>
       </div>

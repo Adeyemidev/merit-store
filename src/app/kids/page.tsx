@@ -190,7 +190,7 @@ export default function KidsPage() {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {extras.map((e) => (
-              <Button key={e} href="/shop?category=gadget" variant="outline" className="!h-[50px] !px-[26px] !text-[15px]">
+              <Button key={e} href="/shop?category=laptop" variant="outline" className="!h-[50px] !px-[26px] !text-[15px]">
                 {e}
               </Button>
             ))}

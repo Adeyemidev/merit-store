@@ -14,10 +14,10 @@ export function WhyMerit() {
       <div className="wrap">
         <div className="g4">
           {reasons.map((r) => (
-            <div key={r.title} className="card p-[34px]">
+            <div key={r.title} className="card p-[20px]">
               <IconBox name={r.icon} />
-              <h3 className="disp mt-6 mb-2.5 text-2xl font-extrabold">{r.title}</h3>
-              <p className="m-0 text-[15px] leading-[1.65] text-muted">{r.text}</p>
+              <h3 className="disp mt-3 mb-2.5 text-lg font-extrabold">{r.title}</h3>
+              <p className="m-0 text-[12px] leading-[1.65] text-muted">{r.text}</p>
             </div>
           ))}
         </div>

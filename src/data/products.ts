@@ -34,9 +34,16 @@ const padFeatures: ProductFeature[] = [
   { icon: "chat", title: "Instant support", text: "Stuck on set-up? Message us on WhatsApp." },
 ];
 
-const gadgetFeatures: ProductFeature[] = [
+const laptopFeatures: ProductFeature[] = [
   { icon: "shield", title: "100% original", text: "Tested, genuine gear. No fakes, no surprises." },
   { icon: "headset", title: "Made for gamers", text: "Picked to fit a PlayStation setup." },
+  { icon: "truck", title: "Same-day dispatch", text: "Ordered early, shipped the same day." },
+  { icon: "chat", title: "Instant support", text: "Questions? We reply fast on WhatsApp." },
+];
+
+const adultTabletFeatures: ProductFeature[] = [
+  { icon: "shield", title: "100% original", text: "Tested, genuine gear. No fakes, no surprises." },
+  { icon: "book", title: "Work & study", text: "Ready for classes, calls, notes and everyday tasks." },
   { icon: "truck", title: "Same-day dispatch", text: "Ordered early, shipped the same day." },
   { icon: "chat", title: "Instant support", text: "Questions? We reply fast on WhatsApp." },
 ];
@@ -45,14 +52,16 @@ const featuresByKind: Record<ProductKind, ProductFeature[]> = {
   controller: controllerFeatures,
   game: gameFeatures,
   "kids-pad": padFeatures,
-  gadget: gadgetFeatures,
+  laptop: laptopFeatures,
+  "adult-tablet": adultTabletFeatures,
 };
 
 const highlightsByKind: Record<ProductKind, string[]> = {
   controller: ["Haptic feedback", "Adaptive triggers", "Built-in mic", "USB-C"],
   game: ["Original disc", "PlayStation licensed", "Same-day dispatch"],
   "kids-pad": ["Rugged case", "Parent controls", "Learning apps"],
-  gadget: ["100% original", "Pay on delivery", "WhatsApp support"],
+  laptop: ["100% original", "Pay on delivery", "WhatsApp support"],
+  "adult-tablet": ["Work and study", "Pay on delivery", "WhatsApp support"],
 };
 
 type Seed = Omit<Product, "features" | "highlights"> & {
@@ -204,8 +213,8 @@ const seeds: Seed[] = [
     slug: "wireless-gaming-headset",
     name: "Wireless Gaming Headset",
     accent: "Gaming Headset",
-    tag: "Gadgets",
-    kind: "gadget",
+    tag: "Laptops",
+    kind: "laptop",
     price: 38_000,
     summary: "Clear sound and a comfortable fit for long sessions. Replace with the real headset details.",
     platform: "PS5 / PS4 / PC",
@@ -218,7 +227,7 @@ const seeds: Seed[] = [
     name: "Pad Protective Case",
     accent: "Protective Case",
     tag: "Laptop",
-    kind: "gadget",
+    kind: "laptop",
     price: 7_500,
     summary: "A chunky protective case that keeps a kids pad safe from bumps and drops.",
     platform: "Kids pads",
@@ -245,21 +254,23 @@ export function getProducts(slugs: string[]): Product[] {
   });
 }
 
-export const categoryLabels: Record<ProductKind, string> & { "adult-pad": string } = {
-  controller: "Controllers",
+export const categoryLabels: Record<ProductKind, string> = {
+  controller: "Accessories",
   game: "Game Console",
-  "kids-pad": "Kids Tablet", 
-  "adult-pad": "Adult Tablet",
-  gadget: "Laptops",
+  "kids-pad": "Kids Tablet",
+  "adult-tablet": "Adult Tablet",
+  laptop: "Laptops",
 };
 
-export const shopCategories: Array<{ id: "all" | ProductKind | "adult-pad"; label: string }> = [
+export type ShopCategoryId = "all" | "accessories" | Exclude<ProductKind, "controller">;
+
+export const shopCategories: Array<{ id: ShopCategoryId; label: string }> = [
   { id: "all", label: "All" },
-  { id: "controller", label: categoryLabels.controller },
+  { id: "accessories", label: "Accessories" },
   { id: "game", label: categoryLabels.game },
   { id: "kids-pad", label: categoryLabels["kids-pad"] },
-  { id: "adult-pad", label: categoryLabels["adult-pad"] },
-  { id: "gadget", label: categoryLabels.gadget },
+  { id: "adult-tablet", label: categoryLabels["adult-tablet"] },
+  { id: "laptop", label: categoryLabels.laptop },
 ];
 
 export const freshDropSlugs = [

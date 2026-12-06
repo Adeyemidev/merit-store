@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product/product-card";
+import { AdultTabletCard } from "@/components/product/adult-tablet-card";
 import { Button } from "@/components/ui/button";
-import { products, shopCategories } from "@/data/products";
-import type { ProductKind } from "@/types";
+import { adultTablets } from "@/data/adult-tablets";
+import { products, shopCategories, type ShopCategoryId } from "@/data/products";
 
 const PAGE_SIZE = 12;
 
@@ -25,7 +26,10 @@ export function ShopBrowser() {
   const params = useSearchParams();
   const [visible, setVisible] = useState(PAGE_SIZE);
 
-  const category = (params.get("category") ?? "all") as "all" | ProductKind;
+  const categoryParam = params.get("category") ?? "all";
+  const category = (
+    categoryParam === "controller" ? "accessories" : categoryParam
+  ) as ShopCategoryId;
   const query = params.get("q") ?? "";
   const sort = (params.get("sort") ?? "featured") as SortId;
 
@@ -44,7 +48,8 @@ export function ShopBrowser() {
     const q = query.trim().toLowerCase();
     let list = products.filter(
       (p) =>
-        (category === "all" || p.kind === category) &&
+        (category === "all" ||
+          (category === "accessories" ? p.kind === "controller" : p.kind === category)) &&
         (!q || `${p.name} ${p.tag} ${p.platform}`.toLowerCase().includes(q)),
     );
     if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
@@ -52,6 +57,23 @@ export function ShopBrowser() {
     if (sort === "newest") list = [...list].reverse();
     return list;
   }, [category, query, sort]);
+
+  const tabletItems = useMemo(() => {
+    if (category !== "adult-tablet") return [];
+    const q = query.trim().toLowerCase();
+    let list = adultTablets.filter(
+      (tablet) =>
+        !q ||
+        `${tablet.name} ${tablet.tag} ${tablet.summary} ${tablet.specs.join(" ")}`
+          .toLowerCase()
+          .includes(q),
+    );
+    if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+    if (sort === "newest") list = [...list].reverse();
+    return list;
+  }, [category, query, sort]);
+  const itemCount = category === "adult-tablet" ? tabletItems.length : items.length;
 
   return (
     <>
@@ -63,18 +85,19 @@ export function ShopBrowser() {
         >
           SHOP
         </div>
-        <div className="wrap relative py-16">
+        <div className="wrap relative py-10">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <Link href="/" className="no-underline hover:text-white">Home</Link> &nbsp;/&nbsp;{" "}
             <span className="font-semibold text-white">Shop All</span>
           </nav>
-          <h1 className="disp mt-6 text-[clamp(52px,7vw,108px)] leading-[.92] font-black uppercase">
+          {/* text-[clamp(52px,7vw,108px)] */}
+          <h1 className="disp mt-6 text-[clamp(30px,7vw,70px)] leading-[.92] font-black uppercase">
             Shop <span className="text-brand">all gear.</span>
           </h1>
-          <p className="mt-6 max-w-[600px] text-xl leading-[1.6] text-muted">
+          <p className="mt-2 max-w-[600px] text-base leading-[1.6] text-muted">
             Original PS5 &amp; PS4 controllers, PlayStation titles, rugged kids pads and gaming gadgets.
           </p>
-          <form role="search" className="mt-9 flex max-w-[720px] flex-wrap gap-3" onSubmit={(e) => e.preventDefault()}>
+          <form role="search" className="mt-6  flex max-w-[720px] flex-wrap gap-3" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="q-shop" className="sr-only">Search products</label>
             <input
               id="q-shop"
@@ -110,14 +133,20 @@ export function ShopBrowser() {
               ))}
             </div>
             <div className="text-[15px] font-medium text-muted" aria-live="polite">
-              {items.length} {items.length === 1 ? "product" : "products"}
+              {itemCount} {itemCount === 1 ? "product" : "products"}
             </div>
           </div>
 
-          {items.length === 0 ? (
+          {itemCount === 0 ? (
             <div className="card px-6 py-16 text-center">
               <p className="disp text-2xl font-extrabold">No matches found.</p>
               <p className="mt-2 text-muted">Try a different search, or ask us on WhatsApp if we can source it.</p>
+            </div>
+          ) : category === "adult-tablet" ? (
+            <div className="g4">
+              {tabletItems.slice(0, visible).map((tablet) => (
+                <AdultTabletCard key={tablet.slug} tablet={tablet} />
+              ))}
             </div>
           ) : (
             <div className="g4">
@@ -127,7 +156,7 @@ export function ShopBrowser() {
             </div>
           )}
 
-          {items.length > visible && (
+          {itemCount > visible && (
             <div className="mt-[52px] flex justify-center">
               <Button variant="dark" onClick={() => setVisible((v) => v + PAGE_SIZE)}>Load more</Button>
             </div>
