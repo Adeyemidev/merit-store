@@ -90,14 +90,20 @@ export function ShopBrowser() {
             <Link href="/" className="no-underline hover:text-white">Home</Link> &nbsp;/&nbsp;{" "}
             <span className="font-semibold text-white">Shop All</span>
           </nav>
-          {/* text-[clamp(52px,7vw,108px)] */}
-          <h1 className="disp mt-6 text-[clamp(30px,7vw,70px)] leading-[.92] font-black uppercase">
-            Shop <span className="text-brand">all gear.</span>
+
+          <div className="flex justify-between items-center max-md:flex-col">
+
+          <div>
+          <h1 className="disp mt-4  text-[clamp(30px,7vw,50px)] leading-[.92] font-black uppercase">
+            Shop<span className="text-brand"> all gear.</span>
           </h1>
-          <p className="mt-2 max-w-[600px] text-base leading-[1.6] text-muted">
+          <p className="mt-2 max-w-[600px] text-sm md:text-base leading-[1.6] text-muted">
             Original PS5 &amp; PS4 controllers, PlayStation titles, rugged kids pads and gaming gadgets.
           </p>
-          <form role="search" className="mt-6  flex max-w-[720px] flex-wrap gap-3" onSubmit={(e) => e.preventDefault()}>
+          </div>
+
+          <div>
+          <form role="search" className="mt-6  flex max-w-[720px] max-md:flex-wrap gap-3" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="q-shop" className="sr-only">Search products</label>
             <input
               id="q-shop"
@@ -105,34 +111,36 @@ export function ShopBrowser() {
               defaultValue={query}
               onChange={(e) => update({ q: e.target.value })}
               placeholder="Search controllers, games, pads…"
-              className="h-[58px] flex-[1_1_300px] rounded-full border border-line-2 bg-surface px-[26px] text-[17px] font-medium text-white outline-none focus:border-brand"
+              className="h-[58px] flex-[1_1_300px] rounded-full border border-line-2 bg-surface px-[26px] text-sm font-medium text-white outline-none focus:border-brand"
             />
             <label htmlFor="s-shop" className="sr-only">Sort by</label>
             <select
               id="s-shop"
               value={sort}
               onChange={(e) => update({ sort: e.target.value })}
-              className="h-[58px] rounded-full border border-line-2 bg-surface px-6 text-base font-semibold text-white"
+              className="h-[58px] rounded-full border border-line-2 bg-surface px-2 text-[13px] font-medium text-white "
             >
               {sorts.map((s) => (
                 <option key={s.id} value={s.id}>{s.label}</option>
               ))}
             </select>
           </form>
+          </div>
+          </div>
         </div>
       </section>
 
-      <section className="pt-11 pb-6">
+      <section className="pt-9 pb-6">
         <div className="wrap">
           <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter by category">
               {shopCategories.map((c) => (
-                <button key={c.id} type="button" className="fc" aria-pressed={category === c.id} onClick={() => update({ category: c.id })}>
+                <button key={c.id} type="button" className="fc"  aria-pressed={category === c.id} onClick={() => update({ category: c.id })}>
                   {c.label}
                 </button>
               ))}
             </div>
-            <div className="text-[15px] font-medium text-muted" aria-live="polite">
+            <div className="text-[13px] font-medium text-muted" aria-live="polite">
               {itemCount} {itemCount === 1 ? "product" : "products"}
             </div>
           </div>

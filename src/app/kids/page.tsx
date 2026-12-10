@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const ages = [
-  { label: "3–5", text: "First pads & gentle games →", cls: "bg-brand text-ink", eyebrow: "" },
-  { label: "6–8", text: "Learn-and-play favourites →", cls: "bg-ink text-white", eyebrow: "text-brand-soft" },
-  { label: "9–12", text: "Bigger games, bigger screens →", cls: "border-2 border-ink bg-white text-ink", eyebrow: "" },
+  { label: "3-5", text: "First pads & gentle games ->", cls: "bg-brand text-ink", eyebrow: "" },
+  { label: "6-8", text: "Learn-and-play favourites ->", cls: "bg-ink text-white", eyebrow: "text-brand-soft" },
+  { label: "9-12", text: "Bigger games, bigger screens ->", cls: "border-2 border-ink bg-white text-ink", eyebrow: "" },
 ];
 
 const parent: Array<{ icon: IconName; title: string; text: string }> = [
@@ -39,22 +39,22 @@ export default function KidsPage() {
     <div className="bg-warm text-ink">
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="wrap relative flex flex-wrap items-center gap-10 pt-20 pb-[88px] max-md:pt-12 max-md:pb-14">
+        <div className="wrap relative flex flex-wrap items-center gap-10  pb-[88px] max-md:pt-12 max-md:pb-14">
           <div className="min-w-0 flex-[1_1_520px]">
             <span className="tag-black">Kids Zone · Ages 3–12</span>
-            <h1 className="disp mt-[30px] text-[clamp(54px,7.6vw,118px)] leading-[.92] font-black uppercase">
+            <h1 className="disp mt-[30px] text-[clamp(30px,7.6vw,60px)] leading-[.92] font-black uppercase">
               Little hands.
               <br />
               <span className="text-brand">Big fun.</span>
             </h1>
-            <p className="mt-[30px] max-w-[520px] text-[21px] leading-[1.6] text-[#3F3F46]">
+            <p className="mt-2 max-w-[520px] text-sm md:text-base leading-[1.6] text-[#3F3F46]">
               Rugged learning pads for kids, plus family-friendly games, picked for little hands and approved by parents.
             </p>
-            <div className="mt-[38px] flex flex-wrap gap-3.5">
+            <div className="mt-[28px] flex flex-wrap gap-3.5">
               <Button href="/shop?category=kids-pad" variant="orange">Shop kids pads</Button>
               <Button href="/shop?category=game" variant="outline">Family games</Button>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <span className="mr-1.5 text-[15px] font-bold">Shop by age:</span>
               <Button href="/shop?category=kids-pad" variant="orange" size="xs" className="!h-[46px] !px-[22px] shadow-none">3–5</Button>
               <Button href="/shop?category=kids-pad" variant="black" size="xs" className="!h-[46px] !px-[22px]">6–8</Button>
@@ -76,38 +76,21 @@ export default function KidsPage() {
         </div>
       </section>
 
-      {/* Ages */}
-      <section className="pt-6 pb-6">
-        <div className="wrap">
-          <div className="g3">
-            {ages.map((a) => (
-              <Link
-                key={a.label}
-                href="/shop?category=kids-pad"
-                className={`pc flex min-h-[300px] flex-col justify-between rounded-[36px] p-9 no-underline ${a.cls}`}
-              >
-                <span className={`text-[13px] font-extrabold tracking-[.14em] uppercase ${a.eyebrow}`}>Ages</span>
-                <span className="disp text-[110px] leading-[.9] font-black max-sm:text-[88px]">{a.label}</span>
-                <span className="text-[17px] font-bold">{a.text}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+     
 
       {/* Featured pads */}
-      <section className="pt-20 pb-6">
+      <section className="pb-6">
         <div className="wrap">
           <SectionHeading
             tone="light"
             eyebrow="Top picks"
-            title="Rugged pads they'll reach for first."
-            action={{ href: "/shop?category=kids-pad", label: "See all kids pads →" }}
+            title="Rugged tablets built for kids."
+            action={{ href: "/shop?category=kids-pad", label: "See all kids pads ->" }}
           />
           <div className="g3">
             {pads.map((p) => (
               <article key={p.slug} className="pc relative flex flex-col overflow-hidden rounded-[36px] border border-[#E7E2DA] bg-white text-ink">
-                <svg viewBox="0 0 320 264" width="100%" role="img" aria-label={p.name} className="block">
+                 <svg viewBox="0 0 320 264" width="100%" role="img" aria-label={p.name} className="block">
                   <rect width="320" height="264" fill={p.panel} />
                   <circle cx="268" cy="44" r="30" fill="#FFFFFF" opacity=".6" />
                   <g transform="translate(30,32)">
@@ -118,17 +101,19 @@ export default function KidsPage() {
                     <path d="M62 62 l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FF7A2E" />
                   </g>
                 </svg>
-                <div className="px-[30px] pt-[26px] pb-[30px]">
-                  <div className="over over-ink text-xs">{p.age}</div>
-                  <h3 className="disp mt-2 text-[30px] leading-[1.05] font-extrabold">
-                    <Link href={`/product/${p.slug}`} className="text-inherit no-underline after:absolute after:inset-0 after:content-['']">
+                <div className="px-[14px] pt-[10px] pb-[10px]">
+                  <div className="over over-ink -mb-1" style={{ fontSize: '10px' }}>
+                    {p.age}
+                  </div>
+                  <h3 className="disp mt-2 text-10 leading-[1.05] font-medium ">
+                    <Link href={`/product/${p.slug}`} className="text-base text-inherit no-underline after:absolute after:inset-0 after:content-['']">
                       {p.name}
                     </Link>
                   </h3>
-                  <p className="mt-3 text-base leading-[1.6] text-[#3F3F46]">{p.blurb}</p>
-                  <div className="mt-[22px] flex items-center justify-between">
-                    <span className="disp text-[28px] font-black">{formatNaira(p.price)}</span>
-                    <AddToCartButton slug={p.slug} className="btn btn-black relative z-10 !h-12 !px-6 !text-[15px] cursor-pointer" />
+                  <p className="mt-1 text-sm leading-[1.6] text-[#3F3F46]">{p.blurb}</p>
+                  <div className="mt-[12px] flex items-center justify-between">
+                    <span className="disp text-[18px] font-semibold">{formatNaira(p.price)}</span>
+                    <AddToCartButton slug={p.slug} className="btn btn-black relative z-10 !h-10 !px-6 !text-[13px] cursor-pointer" />
                   </div>
                 </div>
               </article>
@@ -140,28 +125,29 @@ export default function KidsPage() {
       {/* Parent corner */}
       <section className="pt-20 pb-6">
         <div className="wrap">
-          <div className="rounded-[44px] bg-ink px-16 py-[72px] text-white max-md:px-6 max-md:py-12">
+          <div className="rounded-[44px] bg-ink px-16 py-[2px] text-white  md:py-12 max-md:p-6">
+             {/* max-md:px-6 max-md:py-12"> */}
             <div className="mb-11 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <div className="over">Parent corner</div>
-                <h2 className="disp mt-3.5 text-[clamp(38px,4.6vw,68px)] leading-[.98] font-black uppercase">
+                <h2 className="disp mt-3.5 text-[clamp(38px,4.6vw,58px)] leading-[.98] font-black uppercase">
                   Peace of mind,
                   <br />
                   <span className="text-brand">built in.</span>
                 </h2>
               </div>
-              <Button href={whatsappUrl("Hi Merit, I have a question about a kids pad.")} variant="orange">
+              <Button href={whatsappUrl("Hi Merit, I have a question about a kids pad.")} variant="white" className="text-sm">
                 Ask us on WhatsApp
               </Button>
             </div>
             <div className="g4">
               {parent.map((c) => (
-                <div key={c.title} className="rounded-[26px] border border-[#27272A] bg-surface p-[30px]">
+                <div key={c.title} className="rounded-[26px] border border-[#27272A] bg-surface p-[15px]">
                   <div className="flex size-[52px] items-center justify-center rounded-[14px] bg-brand/16 text-brand">
                     <Icon name={c.icon} size={26} />
                   </div>
-                  <h3 className="disp mt-[22px] mb-2 text-[23px] font-extrabold">{c.title}</h3>
-                  <p className="m-0 text-[15px] leading-[1.65] text-muted">{c.text}</p>
+                  <h3 className="disp mt-[22px] mb-2 text-[16px] font-semibold">{c.title}</h3>
+                  <p className="m-0 text-[12px] leading-[1.65] text-muted">{c.text}</p>
                 </div>
               ))}
             </div>
@@ -176,7 +162,7 @@ export default function KidsPage() {
             tone="light"
             eyebrow="PS5 · PS4"
             title="Family-friendly games."
-            action={{ href: "/shop?category=game", label: "Browse family games →" }}
+            action={{ href: "/shop?category=game", label: "Browse family games ->" }}
           />
           <GenreScroller genres={kidsGenres} radius={30} />
         </div>
@@ -201,15 +187,15 @@ export default function KidsPage() {
       {/* CTA */}
       <section className="pt-20 pb-[104px]">
         <div className="wrap">
-          <div className="relative flex flex-wrap items-center justify-between gap-7 overflow-hidden rounded-[44px] bg-brand px-16 py-[72px] text-ink max-md:px-7 max-md:py-12">
+          <div className="relative flex flex-wrap items-center justify-between gap-7 overflow-hidden rounded-[44px] bg-brand px-12 py-[40px] text-ink max-md:px-7 max-md:py-12">
             <div aria-hidden="true" className="absolute -top-[100px] -right-20 size-[380px] rounded-full bg-white/20" />
             <div className="relative flex-[1_1_400px]">
-              <h2 className="disp m-0 text-[clamp(38px,4.6vw,68px)] leading-[.95] font-black uppercase">
+              <h2 className="disp m-0 text-[clamp(30px,4.6vw,28px)] leading-[.95] font-bold uppercase">
                 Not sure which pad
                 <br />
                 fits your child?
               </h2>
-              <p className="mt-5 max-w-[480px] text-[19px] leading-[1.6] font-medium">
+              <p className="mt-2 max-w-[480px] text-[15px] leading-[1.6] font-medium ">
                 Tell us their age and what they love. We&apos;ll point you to the right one.
               </p>
             </div>

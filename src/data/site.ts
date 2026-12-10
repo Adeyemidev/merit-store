@@ -30,7 +30,7 @@ export const navLinks = [
   { href: "/shop?category=accessories", label: "Accessories" },
   { href: "/shop?category=game", label: "Game Console" },
   { href: "/kids", label: "Kids Tablet", 
-    badge: "AGES 1-6" 
+    badge: "AGES 1-12" 
   },
     { href: "/adult-tablet", label: "Adult Tablet" },
   { href: "/about", label: "About" },

@@ -12,12 +12,12 @@ export function BundleBanner() {
             <span className="tag-black">Bundle &amp; save</span>
             <h2 className="disp mt-6 text-[clamp(30px,5vw,58px)] leading-[.95] font-black uppercase">
               Controller + game
-              <br />+ headset.
+              <br />+ Laptop.
             </h2>
             <p className="mt-2  mb-[30px] max-w-[440px] text-[15px] leading-[1.6] font-medium">
               Pick three and we&apos;ll sort out a bundle price. Message us on WhatsApp and we&apos;ll build it with you.
             </p>
-            <Button size="sm" href={whatsappUrl("Hi Merit, I'd like a bundle: controller + game + headset.")} variant="black">
+            <Button size="sm" href={whatsappUrl("Hi Merit, I'd like a bundle: controller + game + laptop.")} variant="black">
               Build my bundle
             </Button>
           </div>
