@@ -3,7 +3,7 @@ import { AddToCartButton } from "@/components/product/add-to-cart-button";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 
-const trust = ["100% Original Gear", "Bank Transfer & Pay on Delivery", "Instant WhatsApp Support"];
+const trust = ["100% Original Gear", " Bank Transfer & Pay on Delivery", "Instant WhatsApp Support"];
 
 export function Hero() {
   return (
@@ -20,11 +20,10 @@ export function Hero() {
         <div className="min-w-0 pb-6 md:pb-0 flex- [1_1_440px]">
           <span className=" pill ">
             <span className="size-2 rounded-full bg-brand" />
-            New drop • PS5 &amp; PS4 pro gear
+            New drop • PS5, PS4&amp;, PS4 pro gear
           </span>
           <h1 className="disp mt-9 text-[clamp(30px,7.4vw,70px)] leading-[.92] font-black uppercase">
             Level up
-            {/* [clamp(46px,8.4vw,118px)] */}
             <br />
             <span className="text-brand">your setup.</span>
           </h1>
@@ -43,7 +42,7 @@ delivered fast to your doorstep.
               Explore Kids Zone
             </Button>
           </div>
-          <ul className="mt-[52px] flex flex-wrap gap-x-8 gap-y-3.5 border-t border-[#27272A] pt-[30px] text-[14px] font-semibold text-[#D4D4D8]">
+          <ul className="mt-[52px] flex flex-wrap gap-x-8 gap-y-3.5 border-t border-[#27272A] pt-[30px] text-[13px] font-medium text-[#D4D4D8]">
             {trust.map((t) => (
               <li key={t} className="flex items-center gap-2.5">
                 <Icon name="check" size={20} strokeWidth={2.8} className="text-brand" />

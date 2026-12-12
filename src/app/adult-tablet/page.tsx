@@ -34,18 +34,18 @@ export default function AdultTabletPage() {
               "radial-gradient(55% 70% at 78% 30%,rgba(255,90,0,.24),transparent 70%),radial-gradient(35% 45% at 5% 90%,rgba(255,90,0,.10),transparent 70%)",
           }}
         />
-        <div className="wrap relative flex flex-wrap items-center gap-12 pt-20 pb-[88px] max-md:pt-12 max-md:pb-14">
+        <div className="wrap relative flex flex-wrap items-center gap-12 pt-10 pb-[88px] max-md:pt-12 max-md:pb-14">
           <div className="min-w-0 flex-[1_1_520px]">
             <span className="pill">
-              <span className="size-2.5 rounded-full bg-brand" />
+              <span className="size-2 rounded-full bg-brand" />
               Adult Tablets · Work &amp; play
             </span>
-            <h1 className="disp mt-9 text-[clamp(52px,7.4vw,116px)] leading-[.92] font-black uppercase">
+            <h1 className="disp mt-[25px] text-[clamp(30px,7.4vw,60px)] leading-[.92] font-black uppercase">
               One screen.
               <br />
               <span className="text-brand">Every move.</span>
             </h1>
-            <p className="mt-8 max-w-[560px] text-[21px] leading-[1.65] text-muted">
+            <p className="mt-3 max-w-[560px] text-[15px] leading-[1.65] text-muted">
               Tablets for work, study, streaming and creating. Original gear, pay on delivery and a real person on WhatsApp to help you choose.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
@@ -57,7 +57,7 @@ export default function AdultTabletPage() {
                 Help me choose
               </Button>
             </div>
-            <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3.5 border-t border-[#27272A] pt-7 text-[15px] font-semibold text-[#D4D4D8]">
+            <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3.5 border-t border-[#27272A] pt-7 text-[13px] font-medium text-[#D4D4D8]">
               {["100% original", "Pay on delivery", "Same-day dispatch"].map((t) => (
                 <li key={t} className="flex items-center gap-2.5">
                   <Icon name="check" size={20} strokeWidth={2.8} className="text-brand" />
@@ -102,14 +102,14 @@ export default function AdultTabletPage() {
                 className={`card pc p-8 ${i === 0 ? "border-brand bg-brand text-ink" : ""}`}
               >
                 <div
-                  className={`flex size-14 items-center justify-center rounded-2xl ${
+                  className={`flex size-10 items-center justify-center rounded-2xl ${
                     i === 0 ? "bg-ink text-brand-soft" : "bg-brand/14 text-brand"
                   }`}
                 >
                   <Icon name={u.icon} size={28} />
                 </div>
-                <h3 className="disp mt-6 mb-2.5 text-2xl font-extrabold">{u.title}</h3>
-                <p className={`m-0 text-[15px] leading-[1.65] ${i === 0 ? "font-medium text-ink/80" : "text-muted"}`}>{u.text}</p>
+                <h3 className="disp mt-3  mb-2.5 text-lg font-bold">{u.title}</h3>
+                <p className={`m-0 text-[14px] leading- [.65] ${i === 0 ? "font-medium text-ink/80" : "text-muted"}`}>{u.text}</p>
               </div>
             ))}
           </div>
@@ -122,7 +122,7 @@ export default function AdultTabletPage() {
           <SectionHeading
             eyebrow="Top picks"
             title="Tablets for grown-ups."
-            action={{ href: "/shop", label: "See all gear →" }}
+            action={{ href: "/shop", label: "See all gear ->" }}
           />
           <div className="g4">
             {adultTablets.map((t) => (
@@ -144,9 +144,9 @@ export default function AdultTabletPage() {
                 </div>
                 <div className="flex flex-1 flex-col px-6 pt-[22px] pb-6">
                   <div className="over text-xs">{t.tag}</div>
-                  <h3 className="disp mt-2 text-[22px] leading-[1.15] font-extrabold">{t.name}</h3>
-                  <p className="mt-3 text-sm leading-[1.6] text-muted">{t.summary}</p>
-                  <ul className="mt-4 flex flex-col gap-1.5 text-[13px] font-semibold text-[#D4D4D8]">
+                  <h3 className="disp mt-2 text-[17px] leading-[1.15] font-extrabold">{t.name}</h3>
+                  <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">{t.summary}</p>
+                  <ul className="mt-4 flex flex-col gap-1.5 text-[12.5px] font-semibold text-[#D4D4D8]">
                     {t.specs.map((s) => (
                       <li key={s} className="flex items-center gap-2">
                         <Icon name="check" size={14} strokeWidth={3} className="text-brand" />
@@ -155,12 +155,12 @@ export default function AdultTabletPage() {
                     ))}
                   </ul>
                   <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                    <span className="disp text-2xl font-extrabold">{formatNaira(t.price)}</span>
+                    <span className="disp text-base font-extrabold">{formatNaira(t.price)}</span>
                     <a
                       href={whatsappUrl(`Hi Merit, I'd like to order the ${t.name} (${formatNaira(t.price)}).`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-11 items-center rounded-full bg-white px-5 text-sm font-extrabold text-ink no-underline transition hover:bg-brand"
+                      className="flex h-9 items-center rounded-full bg-white px-5 text-sm font-bold text-ink no-underline transition hover:bg-brand"
                     >
                       Order
                     </a>
@@ -173,7 +173,7 @@ export default function AdultTabletPage() {
       </section>
 
       {/* Size guide */}
-      <section className="pt-20 pb-6">
+      {/* <section className="pt-20 pb-6">
         <div className="wrap">
           <div className="rounded-[44px] border border-line bg-surface px-16 py-[72px] max-md:px-6 max-md:py-12">
             <div className="mb-11 flex flex-wrap items-end justify-between gap-4">
@@ -210,7 +210,7 @@ export default function AdultTabletPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Accessories */}
       <section className="pt-16 pb-6">
@@ -231,15 +231,15 @@ export default function AdultTabletPage() {
         <div className="wrap max-w-[1000px]">
           <div className="mb-11 text-center">
             <div className="over">Buying guide</div>
-            <h2 className="disp mt-3.5 text-[clamp(38px,4.6vw,68px)] leading-[.98] font-black uppercase">
+            <h2 className="disp mt-3.5 text-[clamp(20px,4.6vw,38px)] leading-[.98] font-black uppercase">
               Quick answers.
             </h2>
           </div>
           <div className="flex flex-col gap-3.5">
             {faqs.map((f, i) => (
               <details key={f.q} className="faq" open={i === 0}>
-                <summary>{f.q}</summary>
-                <p className="mb-[26px] text-base leading-[1.7] text-muted">{f.a}</p>
+                <summary className="text-2">{f.q}</summary>
+                <p className="mb-[16px] text-sm leading-[1.7] text-muted">{f.a}</p>
               </details>
             ))}
           </div>

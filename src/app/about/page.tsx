@@ -39,16 +39,16 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(55% 70% at 80% 20%,rgba(255,90,0,.22),transparent 70%)" }} />
-        <div className="wrap relative flex flex-wrap items-center gap-12 py-[88px] max-md:py-14">
+        <div className="wrap relative flex flex-wrap items-center gap-12 py-10 max-md:py-14">
           <div className="min-w-0 flex-[1_1_520px]">
             <span className="pill">About Merit</span>
-            <h1 className="disp mt-8 text-[clamp(52px,7vw,108px)] leading-[.92] font-black uppercase">
+            <h1 className="disp mt-8 text-[clamp(20px,7vw,50px)] leading-[.92] font-black uppercase">
               Made for players.
               <br />
               <span className="text-brand">Run by fans.</span>
             </h1>
-            <p className="mt-8 max-w-[560px] text-[21px] leading-[1.65] text-muted">
-              Merit Multipreneur is your one-stop shop for original PS5 &amp; PS4 controllers, the latest PlayStation titles, rugged learning pads for kids and essential gaming gadgets.
+            <p className="mt-4 max-w-[560px] text-[15px] leading-[1.65] text-muted">
+              Merit Multipreneur is your one-stop shop for original PS controllers, the latest PlayStation titles, rugged learning pads for kids and essential gaming gadgets.
             </p>
             <div className="mt-[38px] flex flex-wrap gap-4">
               <Button href={whatsappUrl(GENERAL_ENQUIRY)} variant="orange">Chat on WhatsApp</Button>
@@ -82,9 +82,9 @@ export default function AboutPage() {
           <div className="mb-[52px] flex flex-wrap items-start gap-12">
             <div className="min-w-0 flex-[1_1_420px]">
               <div className="over">Our story</div>
-              <h2 className="disp mt-3.5 text-[clamp(38px,4.6vw,68px)] leading-[.98] font-black uppercase">Gear we&apos;d use ourselves.</h2>
+              <h2 className="disp mt-3.5 text-[clamp(28px,4.6vw,28px)] leading-[.98] font-black uppercase">Gear we&apos;d use ourselves.</h2>
             </div>
-            <p className="m-0 min-w-0 flex-[1_1_480px] text-[19px] leading-[1.75] text-muted">
+            <p className="m-0 min-w-0 flex-[1_1_480px] text-[15px] leading-[1.75] text-muted">
               We pick products we&apos;d happily use at home and stand behind every order. From a first controller to a child&apos;s first pad, we want buying from Merit to feel easy, honest and fun.{" "}
               <span className="font-semibold text-brand-soft">[Add Merit&apos;s own story here.]</span>
             </p>
@@ -92,9 +92,9 @@ export default function AboutPage() {
           <div className="g3">
             {values.map((v) => (
               <div key={v.n} className="card p-[38px]">
-                <div className={`disp text-[64px] leading-none font-black ${v.orange ? "text-brand" : "text-[#FAFAFA]"}`}>{v.n}</div>
-                <h3 className="disp mt-5 mb-2.5 text-[28px] font-extrabold">{v.title}</h3>
-                <p className="m-0 text-base leading-[1.65] text-muted">{v.text}</p>
+                <div className={`disp text-[30px] leading-none font-bold ${v.orange ? "text-brand" : "text-[#FAFAFA]"}`}>{v.n}</div>
+                <h3 className="disp mt-3 mb-2 text-[18px] font-bold">{v.title}</h3>
+                <p className="m-0 text-sm leading-[1.65] text-muted">{v.text}</p>
               </div>
             ))}
           </div>
@@ -106,7 +106,7 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="mb-10">
             <div className="over">Get in touch</div>
-            <h2 className="disp mt-3.5 text-[clamp(38px,4.6vw,68px)] leading-[.98] font-black uppercase">Let&apos;s talk gear.</h2>
+            <h2 className="disp mt-3.5 text-[clamp(38px,4.6vw,38px)] leading-[.98] font-black uppercase">Let&apos;s talk gear.</h2>
           </div>
           <div className="g4">
             {contacts.map((c) => (
@@ -119,8 +119,8 @@ export default function AboutPage() {
                 <div className={`flex size-14 items-center justify-center rounded-2xl ${c.featured ? "bg-ink text-brand-soft" : "bg-brand/14 text-brand"}`}>
                   <Icon name={c.icon} size={28} />
                 </div>
-                <div className={`mt-6 text-xs font-extrabold tracking-[.14em] uppercase ${c.featured ? "" : "text-muted"}`}>{c.label}</div>
-                <div className={`disp mt-2 text-2xl break-words ${c.featured ? "font-black" : "font-extrabold"}`}>{c.value}</div>
+                <div className={`mt-3 text-xs font-extrabold tracking-[.14em] uppercase ${c.featured ? "" : "text-muted"}`}>{c.label}</div>
+                <div className={`disp mt-2 text-base break-words ${c.featured ? "font-black" : "font-bold"}`}>{c.value}</div>
               </a>
             ))}
           </div>

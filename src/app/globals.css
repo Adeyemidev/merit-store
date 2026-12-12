@@ -446,7 +446,7 @@
     border: 1px solid var(--color-line);
     border-radius: 22px;
     background: var(--color-surface);
-    padding: 0 30px;
+    padding: 0 20px;
     transition: border-color 0.2s;
   }
   details.faq[open] {
@@ -455,8 +455,8 @@
   details.faq summary {
     list-style: none;
     cursor: pointer;
-    padding: 26px 0;
-    font: 800 19px var(--font-sans);
+    padding: 20px 0;
+    font: 600 14px var(--font-sans);
     letter-spacing: -0.02em;
     display: flex;
     justify-content: space-between;
@@ -468,7 +468,7 @@
   }
   details.faq summary::after {
     content: "+";
-    font-size: 30px;
+    font-size: 15px;
     color: var(--color-brand);
     line-height: 1;
   }
