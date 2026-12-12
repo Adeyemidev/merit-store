@@ -6,8 +6,9 @@ import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product/product-card";
 import { AdultTabletCard } from "@/components/product/adult-tablet-card";
 import { Button } from "@/components/ui/button";
+import { useCatalog } from "@/components/catalog/catalog-provider";
 import { adultTablets } from "@/data/adult-tablets";
-import { products, shopCategories, type ShopCategoryId } from "@/data/products";
+import { shopCategories, type ShopCategoryId } from "@/data/products";
 
 const PAGE_SIZE = 12;
 
@@ -21,6 +22,7 @@ const sorts = [
 type SortId = (typeof sorts)[number]["id"];
 
 export function ShopBrowser() {
+  const { products } = useCatalog();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -54,9 +56,11 @@ export function ShopBrowser() {
     );
     if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
     if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
-    if (sort === "newest") list = [...list].reverse();
+    // Products arrive newest-first, so "Newest" keeps that order.
+    // "Featured" puts the owner's featured picks at the top.
+    if (sort === "featured") list = [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
     return list;
-  }, [category, query, sort]);
+  }, [products, category, query, sort]);
 
   const tabletItems = useMemo(() => {
     if (category !== "adult-tablet") return [];
@@ -73,8 +77,8 @@ export function ShopBrowser() {
     if (sort === "newest") list = [...list].reverse();
     return list;
   }, [category, query, sort]);
-  const itemCount = category === "adult-tablet" ? tabletItems.length : items.length;
 
+   const itemCount = category === "adult-tablet" ? items.length + tabletItems.length : items.length;
   return (
     <>
       <section className="relative overflow-hidden border-b border-[#1E1E21]">
@@ -151,12 +155,15 @@ export function ShopBrowser() {
               <p className="mt-2 text-muted">Try a different search, or ask us on WhatsApp if we can source it.</p>
             </div>
           ) : category === "adult-tablet" ? (
-            <div className="g4">
-              {tabletItems.slice(0, visible).map((tablet) => (
-                <AdultTabletCard key={tablet.slug} tablet={tablet} />
-              ))}
-            </div>
-          ) : (
+  <div className="g4">
+    {items.slice(0, visible).map((p) => (
+      <ProductCard key={p.slug} product={p} />
+    ))}
+    {tabletItems.slice(0, Math.max(visible - items.length, 0)).map((tablet) => (
+      <AdultTabletCard key={tablet.slug} tablet={tablet} />
+    ))}
+  </div>
+) : (
             <div className="g4">
               {items.slice(0, visible).map((p) => (
                 <ProductCard key={p.slug} product={p} />

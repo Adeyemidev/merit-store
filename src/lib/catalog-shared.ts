@@ -19,25 +19,41 @@ export interface ProductRow {
   updated_at: string;
 }
 
-export const PRODUCT_KINDS: ProductKind[] = ["controller", "game", "kids-pad", "gadget"];
+
+
+
+export const ADMIN_CATEGORIES: Array<{ id: ProductKind; label: string }> = [
+  { id: "controller", label: "Accessories" },
+  { id: "game", label: "Game Console" },
+  { id: "kids-pad", label: "Kids Tablet" },
+  { id: "adult-tablet", label: "Adult Tablet" },
+  { id: "laptop", label: "Laptops" },
+];
+export const PRODUCT_KINDS: ProductKind[] = ADMIN_CATEGORIES.map((c) => c.id);
+
+export function adminCategoryLabel(kind: ProductKind) {
+  return ADMIN_CATEGORIES.find((c) => c.id === kind)?.label ?? kind;
+}
 
 const artDefaults: Record<ProductKind, { body: string; plate?: string; glow?: string }> = {
   controller: { body: "#F4F4F5", plate: "#0A0A0B" },
   game: { body: "#1B1B1F", glow: "#FF5A00" },
   "kids-pad": { body: "#FF5A00" },
-  gadget: { body: "#2A2A2E" },
+  "adult-tablet": { body: "#2A2A2E" },
+  laptop: { body: "#F4F4F5", plate: "#0A0A0B" },
 };
 
 const kindLabels: Record<ProductKind, string> = {
   controller: "Controller",
   game: "PS Game",
   "kids-pad": "Kids pad",
-  gadget: "Gadget",
+  "adult-tablet": "Adult tablet",
+  laptop: "Laptop",
 };
 
 /** Turns a database row into the Product shape the storefront components already use. */
 export function rowToProduct(row: ProductRow): Product {
-  const art = artDefaults[row.kind] ?? artDefaults.gadget;
+  const art = artDefaults[row.kind] ?? artDefaults.laptop;
   const label = row.platform || row.tag || kindLabels[row.kind];
   return {
     id: row.id,

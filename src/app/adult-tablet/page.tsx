@@ -8,6 +8,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { adultTablets, sizeGuide, tabletAccessories, useCases } from "@/data/adult-tablets";
 import { formatNaira } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { ProductCard } from "@/components/product/product-card";
+import { getCatalog } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Adult Tablets",
@@ -21,7 +23,10 @@ const faqs = [
   { q: "Can I get a keyboard or stylus with it?", a: "Yes. Ask for the Work Bundle or add a stylus, and we'll quote you a bundle price." },
 ];
 
-export default function AdultTabletPage() {
+export default async function AdultTabletPage() {
+  const catalog = await getCatalog();
+  const dbTablets = catalog.filter((p) => p.kind === "adult-tablet");
+
   return (
     <>
       {/* Hero */}
@@ -124,7 +129,10 @@ export default function AdultTabletPage() {
             title="Tablets for grown-ups."
             action={{ href: "/shop", label: "See all gear ->" }}
           />
-          <div className="g4">
+                    <div className="g4">
+            {dbTablets.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}   
             {adultTablets.map((t) => (
               <article key={t.slug} className="card pc relative flex flex-col overflow-hidden">
                 <div className="art-glow relative flex h-[260px] items-center justify-center">

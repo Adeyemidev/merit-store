@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { toggleAvailable } from "@/app/admin/actions";
 import { DeleteButton } from "@/components/admin/delete-button";
-import { categoryLabels } from "@/data/products";
 import { requireAdmin } from "@/lib/admin-auth";
 import type { ProductRow } from "@/lib/catalog-shared";
 import { formatNaira } from "@/lib/format";
+import {adminCategoryLabel} from "@/lib/catalog-shared";
 
 export default async function AdminProductsPage({
   searchParams,
@@ -50,7 +50,7 @@ export default async function AdminProductsPage({
               <div className="min-w-0 flex-[1_1_220px]">
                 <div className="truncate text-lg font-extrabold">{p.name}</div>
                 <div className="mt-1 text-sm text-muted">
-                  {categoryLabels[p.kind]} · <span className="font-bold text-white">{formatNaira(p.price)}</span>
+                  {adminCategoryLabel(p.kind)} · <span className="font-bold text-white">{formatNaira(p.price)}</span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
                   <span className={`rounded-full px-3 py-1 ${p.available ? "bg-green-500/15 text-green-300" : "bg-[#27272A] text-[#A1A1AA]"}`}>

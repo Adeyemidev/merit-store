@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ProductArt } from "@/components/art/product-art";
+import { ProductMedia } from "@/components/product/product-media";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { site } from "@/data/site";
@@ -165,10 +165,10 @@ export function CartView() {
               {cart.items.map((i) => (
                 <div key={i.key} className="flex flex-wrap items-center gap-5 border-b border-line py-6">
                   <div
-                    className="flex size-[124px] flex-none items-center justify-center overflow-hidden rounded-[22px]"
+                    className="relative flex size-[124px] flex-none items-center justify-center overflow-hidden rounded-[22px]"
                     style={{ background: "radial-gradient(circle at 50% 62%,rgba(255,90,0,.22),#0B0B0D 75%)" }}
                   >
-                    <ProductArt product={i.product} colors={i.color} scale={0.42} label={false} />
+                    <ProductMedia product={i.product} colors={i.color} scale={0.42} label={false} sizes="124px" />
                   </div>
                   <div className="min-w-0 flex-[1_1_200px]">
                     <div className="over text-xs">{i.product.tag}</div>

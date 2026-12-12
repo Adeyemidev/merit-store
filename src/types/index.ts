@@ -18,6 +18,8 @@ export interface ProductFeature {
 }
 
 export interface Product {
+  /** Database id (only present for products managed in the admin). */
+  id?: string;
   slug: string;
   name: string;
   /** Part of the name highlighted in brand orange on the product page. */
@@ -45,6 +47,10 @@ export interface Product {
   age?: string;
   blurb?: string;
   panel?: string;
+  /** Photo URLs uploaded through the admin. When present they replace the illustration. */
+  images?: string[];
+  /** Shown first in "Fresh drops" on the home page. */
+  featured?: boolean;
 }
 
 export interface CartLine {

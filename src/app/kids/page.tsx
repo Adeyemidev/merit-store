@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { kidsGenres } from "@/data/genres";
-import { getProducts, kidsFeaturedSlugs } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
 import { formatNaira } from "@/lib/format";
 import { GENERAL_ENQUIRY, whatsappUrl } from "@/lib/whatsapp";
 import type { IconName } from "@/types";
@@ -32,8 +32,8 @@ const parent: Array<{ icon: IconName; title: string; text: string }> = [
 
 const extras = ["Protective cases", "Screen protectors", "Kids headphones", "Chargers", "Memory cards"];
 
-export default function KidsPage() {
-  const pads = getProducts(kidsFeaturedSlugs);
+export default async function KidsPage() {
+  const pads = (await getCatalog()).filter((p) => p.kind === "kids-pad").slice(0, 3);
 
   return (
     <div className="bg-warm text-ink">

@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ProductArt } from "@/components/art/product-art";
 import { AddToCartButton } from "@/components/product/add-to-cart-button";
-import { cartUpsellSlugs, getProducts } from "@/data/products";
+import { ProductMedia } from "@/components/product/product-media";
+import { useCatalog } from "@/components/catalog/catalog-provider";
 import { useCart } from "@/hooks/use-cart";
 import { formatNaira } from "@/lib/format";
 
 export function CartUpsell() {
   const { items } = useCart();
+  const { products } = useCatalog();
   if (items.length === 0) return null;
 
   const inCart = new Set(items.map((i) => i.slug));
-  const picks = getProducts(cartUpsellSlugs).filter((p) => !inCart.has(p.slug));
+  const picks = products
+  .filter((p) => p.kind === "controller" && !inCart.has(p.slug))    .slice(0, 3);
   if (picks.length === 0) return null;
 
   return (
@@ -26,10 +28,10 @@ export function CartUpsell() {
           {picks.map((p) => (
             <div key={p.slug} className="card relative flex flex-[1_1_300px] items-center gap-5 p-5">
               <div
-                className="flex size-[100px] flex-none items-center justify-center overflow-hidden rounded-[20px]"
+                className="relative flex size-[100px] flex-none items-center justify-center overflow-hidden rounded-[20px]"
                 style={{ background: "radial-gradient(circle at 50% 62%,rgba(255,90,0,.22),#0B0B0D 75%)" }}
               >
-                <ProductArt product={p} scale={0.36} label={false} />
+                <ProductMedia product={p} scale={0.36} label={false} sizes="100px" />
               </div>
               <div className="min-w-0 flex-1">
                 <Link href={`/product/${p.slug}`} className="disp text-[19px] font-extrabold text-inherit no-underline after:absolute after:inset-0 after:content-['']">

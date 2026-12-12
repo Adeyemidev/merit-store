@@ -5,37 +5,45 @@ import { ProductDetail } from "@/components/product/product-detail";
 import { ProductCard } from "@/components/product/product-card";
 import { IconBox } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { categoryLabels, getProduct, getProducts, products } from "@/data/products";
+import { categoryLabels } from "@/data/products";
 import { site } from "@/data/site";
+import { getCatalog, getCatalogProduct } from "@/lib/catalog";
 
 type Params = { slug: string };
 
-export function generateStaticParams(): Params[] {
+export async function generateStaticParams(): Promise<Params[]> {
+  const products = await getCatalog();
   return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) return {};
   return {
     title: product.name,
     description: product.summary,
-    openGraph: { title: product.name, description: product.summary },
+    openGraph: {
+      title: product.name,
+      description: product.summary,
+      images: product.images?.[0] ? [product.images[0]] : undefined,
+    },
   };
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) notFound();
 
-  const related = getProducts(product.related);
+  const catalog = await getCatalog();
+  const related = product.related.flatMap((s) => catalog.filter((p) => p.slug === s));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.summary,
+    image: product.images,
     brand: { "@type": "Brand", name: site.name },
     offers: {
       "@type": "Offer",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
-import { getProduct } from "@/data/products";
+import { useCatalog } from "@/components/catalog/catalog-provider";
 import { site } from "@/data/site";
 import { cartStore } from "@/lib/cart-store";
 import type { CartLine, Product, ProductColor } from "@/types";
@@ -19,6 +19,7 @@ export function deliveryFor(subtotal: number): number {
 }
 
 export function useCart() {
+  const { getProduct } = useCatalog();
   const lines = useSyncExternalStore(
     cartStore.subscribe,
     cartStore.getSnapshot,
@@ -51,5 +52,5 @@ export function useCart() {
       remove: cartStore.remove,
       clear: cartStore.clear,
     };
-  }, [lines]);
+  }, [lines, getProduct]);
 }

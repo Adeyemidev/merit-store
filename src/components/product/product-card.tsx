@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ProductArt } from "@/components/art/product-art";
 import { formatNaira } from "@/lib/format";
 import type { Product } from "@/types";
 import { AddToCartButton } from "./add-to-cart-button";
+import { ProductMedia } from "./product-media";
 
 interface ProductCardProps {
   product: Product;
@@ -15,11 +15,11 @@ export function ProductCard({ product, artHeight = 260 }: ProductCardProps) {
     <article className="card pc relative flex flex-col overflow-hidden">
       <div className="art-glow relative flex items-center justify-center" style={{ height: artHeight }}>
         {product.badge && (
-          <span className="absolute top-[18px] left-[18px] rounded-[10px] bg-white px-3 py-[7px] text-xs font-extrabold tracking-[.05em] text-ink uppercase">
+          <span className="absolute top-[18px] left-[18px] z-10 rounded-[10px] bg-white px-3 py-[7px] text-xs font-extrabold tracking-[.05em] text-ink uppercase">
             {product.badge}
           </span>
         )}
-        <ProductArt product={product} />
+        <ProductMedia product={product} />
       </div>
       <div className="px-6 pt-[22px] pb-2">
         <div className="over text-" style={{fontSize:11}}>{product.tag}</div>

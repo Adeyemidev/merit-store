@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductForm } from "@/components/admin/product-form";
-import { categoryLabels } from "@/data/products";
+import { ADMIN_CATEGORIES } from "@/lib/catalog-shared";
 import { requireAdmin } from "@/lib/admin-auth";
-import { PRODUCT_KINDS, type ProductRow } from "@/lib/catalog-shared";
+import { type ProductRow } from "@/lib/catalog-shared";
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { supabase } = await requireAdmin();
@@ -12,7 +12,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
   const { data: product } = await supabase.from("products").select("*").eq("id", id).maybeSingle<ProductRow>();
   if (!product) notFound();
 
-  const categories = PRODUCT_KINDS.map((k) => ({ id: k, label: categoryLabels[k] }));
+  const categories = ADMIN_CATEGORIES;
 
   return (
     <>

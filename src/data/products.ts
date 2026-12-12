@@ -48,7 +48,7 @@ const adultTabletFeatures: ProductFeature[] = [
   { icon: "chat", title: "Instant support", text: "Questions? We reply fast on WhatsApp." },
 ];
 
-const featuresByKind: Record<ProductKind, ProductFeature[]> = {
+export const featuresByKind: Record<ProductKind, ProductFeature[]> = {
   controller: controllerFeatures,
   game: gameFeatures,
   "kids-pad": padFeatures,
@@ -56,7 +56,7 @@ const featuresByKind: Record<ProductKind, ProductFeature[]> = {
   "adult-tablet": adultTabletFeatures,
 };
 
-const highlightsByKind: Record<ProductKind, string[]> = {
+export const highlightsByKind: Record<ProductKind, string[]> = {
   controller: ["Haptic feedback", "Adaptive triggers", "Built-in mic", "USB-C"],
   game: ["Original disc", "PlayStation licensed", "Same-day dispatch"],
   "kids-pad": ["Rugged case", "Parent controls", "Learning apps"],

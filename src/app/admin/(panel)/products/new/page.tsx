@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ProductForm } from "@/components/admin/product-form";
-import { categoryLabels } from "@/data/products";
+import { ADMIN_CATEGORIES } from "@/lib/catalog-shared";
 import { requireAdmin } from "@/lib/admin-auth";
-import { PRODUCT_KINDS } from "@/lib/catalog-shared";
 
 export default async function NewProductPage() {
   await requireAdmin();
-  const categories = PRODUCT_KINDS.map((id) => ({ id, label: categoryLabels[id] }));
+  const categories = ADMIN_CATEGORIES;
 
   return (
     <>

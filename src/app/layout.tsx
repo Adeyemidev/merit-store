@@ -3,7 +3,9 @@ import localFont from "next/font/local";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { CatalogProvider } from "@/components/catalog/catalog-provider";
 import { site } from "@/data/site";
+import { getCatalog } from "@/lib/catalog";
 import "./globals.css";
 
 // Inter (variable, latin) is self-hosted so builds never depend on Google Fonts.
@@ -34,7 +36,8 @@ export const viewport: Viewport = {
   themeColor: "#0A0A0B",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const products = await getCatalog();
   return (
     <html lang="en" className={inter.variable}>
       <body>
@@ -44,10 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <AnnouncementBar />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <CatalogProvider products={products}>
+          <AnnouncementBar />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </CatalogProvider>
       </body>
     </html>
   );

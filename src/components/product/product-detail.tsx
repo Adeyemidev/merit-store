@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ProductArt } from "@/components/art/product-art";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -14,6 +15,8 @@ export function ProductDetail({ product }: { product: Product }) {
   const [colorId, setColorId] = useState(product.defaultColor ?? product.colors?.[0]?.id);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const photos = product.images ?? [];
 
   const color = product.colors?.find((c) => c.id === colorId);
   const accent = product.accent && product.name.includes(product.accent) ? product.accent : undefined;
@@ -48,22 +51,54 @@ export function ProductDetail({ product }: { product: Product }) {
           <span className="absolute top-[34px] right-[30px] text-base font-semibold text-muted max-sm:hidden">
             {product.platform}
           </span>
-          <div className="relative flex w-full justify-center">
-            <ProductArt
-              product={product}
-              colors={color}
-              scale={2.4}
-              className="-rotate-6 !drop-shadow-[0_40px_46px_rgba(0,0,0,.7)] max-w-full"
-            />
-          </div>
-          <ul className="absolute right-6 bottom-6 left-6 flex flex-wrap justify-center gap-2.5">
-            {product.highlights.map((h) => (
-              <li key={h} className="rounded-full border border-line-2 bg-ink/85 px-[18px] py-2.5 text-[13px] font-bold">
-                {h}
-              </li>
-            ))}
-          </ul>
+          {photos.length > 0 ? (
+            <div className="absolute inset-4 overflow-hidden rounded-[32px] max-sm:inset-3">
+              <Image
+                src={photos[Math.min(photoIndex, photos.length - 1)]}
+                alt={product.name}
+                fill
+                sizes="(max-width: 1024px) 92vw, 600px"
+                unoptimized
+                priority
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <div className="relative flex w-full justify-center">
+              <ProductArt
+                product={product}
+                colors={color}
+                scale={2.4}
+                className="-rotate-6 !drop-shadow-[0_40px_46px_rgba(0,0,0,.7)] max-w-full"
+              />
+            </div>
+          )}
+          {photos.length === 0 && (
+            <ul className="absolute right-6 bottom-6 left-6 flex flex-wrap justify-center gap-2.5">
+              {product.highlights.map((h) => (
+                <li key={h} className="rounded-full border border-line-2 bg-ink/85 px-[18px] py-2.5 text-[13px] font-bold">
+                  {h}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+        {photos.length > 1 && (
+          <div className="mt-4 flex gap-3 overflow-x-auto" role="group" aria-label="Product photos">
+            {photos.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setPhotoIndex(i)}
+                aria-label={`Show photo ${i + 1}`}
+                aria-pressed={i === photoIndex}
+                className={`relative size-20 flex-none cursor-pointer overflow-hidden rounded-2xl border-2 ${i === photoIndex ? "border-brand" : "border-[#27272A]"}`}
+              >
+                <Image src={src} alt="" fill sizes="80px" unoptimized className="object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="flex min-w-0 flex-[1_1_440px] flex-col justify-center">
