@@ -11,8 +11,8 @@ const MAX_PHOTOS = 6;
 const MAX_SIDE = 1400; // px, longest side after compression
 
 const input =
-  "h-[54px] w-full rounded-2xl border border-[#27272A] bg-[#0D0D0F] px-5 text-base text-white outline-none placeholder:text-[#71717A] focus:border-brand";
-const label = "grid gap-2 text-sm font-semibold text-[#D4D4D8]";
+  "h-[44px] w-full rounded-2xl border border-[#27272A] bg-[#0D0D0F] px-3 text-xs md:text-[13px] text-white outline-none placeholder:text-[#71717A] focus:border-brand";
+const label = "grid gap-2 text-[13px] font-medium text-[#D4D4D8]";
 const hint = "text-xs font-normal text-[#71717A]";
 
 /** Shrinks a phone photo (often 4 to 8 MB) to roughly 100 to 250 KB before uploading. */
@@ -114,13 +114,13 @@ export function ProductForm({ categories, product }: ProductFormProps) {
           rows={5}
           maxLength={2000}
           defaultValue={product?.description}
-          className="w-full rounded-2xl border border-[#27272A] bg-[#0D0D0F] px-5 py-4 text-base text-white outline-none placeholder:text-[#71717A] focus:border-brand"
+          className="w-full rounded-2xl border border-[#27272A] bg-[#0D0D0F] px-3 py-4 text-sm text-white outline-none placeholder:text-[#71717A] focus:border-brand"
           placeholder="What it is, what is in the box, condition, warranty…"
         />
       </label>
 
       <fieldset className="grid gap-3 border-0 p-0">
-        <legend className="mb-1 text-sm font-semibold text-[#D4D4D8]">
+        <legend className="mb-1 text-xs font-medium text-[#D4D4D8]">
           Photos <span className={hint}>({images.length}/{MAX_PHOTOS}) · the first photo is the main one</span>
         </legend>
 
@@ -131,12 +131,12 @@ export function ProductForm({ categories, product }: ProductFormProps) {
                 <div className="relative aspect-square">
                   <Image src={src} alt={`Photo ${i + 1}`} fill sizes="220px" unoptimized className="object-cover" />
                   {i === 0 && (
-                    <span className="absolute top-2 left-2 rounded-lg bg-brand px-2.5 py-1 text-[11px] font-extrabold text-ink uppercase">Main</span>
+                    <span className="absolute top-2 left-2 rounded-lg bg-brand px-2.5 py-1 text-[11px] font-medium text-ink uppercase">Main</span>
                   )}
                 </div>
                 <div className="flex gap-2 p-2">
                   {i !== 0 && (
-                    <button type="button" onClick={() => makeMain(i)} className="btn btn-dark btn-xs flex-1 !px-2">Make main</button>
+                    <button type="button" onClick={() => makeMain(i)} className="btn btn-dark btn-xs flex-1 !px-2 font-normal" style={{fontWeight:5}}>Make main</button>
                   )}
                   <button type="button" onClick={() => removeAt(i)} className="btn btn-dark btn-xs flex-1 !px-2 !text-red-400">Remove</button>
                 </div>
@@ -156,7 +156,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
               id="photos"
               onChange={(e) => onFiles(e.target.files)}
             />
-            <label htmlFor="photos" className="btn btn-dark cursor-pointer">
+            <label htmlFor="photos" className="btn btn-dark cursor-pointer text-sm ">
               {uploading > 0 ? `Uploading… (${uploading} left)` : "+ Add photos"}
             </label>
             <span className={hint}>Square photos on a plain background look best. They are shrunk automatically.</span>
@@ -166,7 +166,7 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       </fieldset>
 
       <details className="rounded-2xl border border-[#27272A] bg-[#0D0D0F] px-5 py-4" open={!!(product?.tag || product?.platform || product?.badge)}>
-        <summary className="cursor-pointer text-sm font-semibold text-[#D4D4D8]">More details (optional)</summary>
+        <summary className="cursor-pointer text-[13px] font-medium text-[#D4D4D8]">More details (optional)</summary>
         <div className="mt-5 grid gap-6">
           <label className={label}>
             Short type label
@@ -186,12 +186,12 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       </details>
 
       <div className="grid gap-3">
-        <label className="flex cursor-pointer items-center gap-3 text-base font-semibold">
-          <input type="checkbox" name="available" defaultChecked={product?.available ?? true} className="size-5 accent-[#FF5A00]" />
+        <label className="flex cursor-pointer items-center gap-3 text-sm ">
+          <input type="checkbox" name="available" defaultChecked={product?.available ?? true} className="size-4 accent-[#FF5A00]" />
           Show in the shop
         </label>
-        <label className="flex cursor-pointer items-center gap-3 text-base font-semibold">
-          <input type="checkbox" name="featured" defaultChecked={product?.featured ?? false} className="size-5 accent-[#FF5A00]" />
+        <label className="flex cursor-pointer items-center gap-3 text-sm ">
+          <input type="checkbox" name="featured" defaultChecked={product?.featured ?? false} className="size-4 accent-[#FF5A00]" />
           Feature on the home page
         </label>
       </div>
@@ -203,10 +203,10 @@ export function ProductForm({ categories, product }: ProductFormProps) {
       )}
 
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={saving || uploading > 0} className="btn btn-orange">
+        <button type="submit" disabled={saving || uploading > 0} className="btn btn-orange btn-xs">
           {saving ? "Saving…" : product ? "Save changes" : "Add product"}
         </button>
-        <Link href="/admin/products" className="btn btn-dark no-underline">Cancel</Link>
+        <Link href="/admin/products" className="btn btn-dark btn-xs no-underline">Cancel</Link>
       </div>
     </form>
   );

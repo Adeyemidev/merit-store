@@ -5,8 +5,8 @@ export default function AdminLoginPage() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-[440px] flex-col justify-center px-6 py-12">
       <div className="over">Merit admin</div>
-      <h1 className="disp mt-3 text-[44px] leading-none font-black uppercase">Sign in.</h1>
-      <p className="mt-4 text-muted">Manage products, prices and photos for the store.</p>
+      <h1 className="disp mt-5 text-2xl leading-none font-bold uppercase">Sign in.</h1>
+      <p className="mt-1 text-[13px] text-muted">Manage products, prices and photos for the store.</p>
       {isSupabaseConfigured ? (
         <LoginForm />
       ) : (

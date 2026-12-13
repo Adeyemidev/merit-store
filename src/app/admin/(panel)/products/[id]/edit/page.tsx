@@ -16,8 +16,8 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   return (
     <>
-      <Link href="/admin/products" className="text-sm font-semibold text-muted no-underline hover:text-white">← All products</Link>
-      <h1 className="disp mt-4 mb-8 text-[40px] leading-none font-black uppercase">Edit product</h1>
+      <Link href="/admin/products" className="text-sm font-semibold text-muted no-underline hover:text-white"> - All products</Link>
+      <h1 className="disp mt-4 mb-8 text-base leading-none font-bold uppercase">Edit product</h1>
       <ProductForm key={product.id} categories={categories} product={product} />
     </>
   );

@@ -11,11 +11,11 @@ export function LoginForm() {
 
   return (
     <form action={action} className="mt-8 grid gap-4">
-      <label className="grid gap-2 text-sm font-semibold text-[#D4D4D8]">
+      <label className="grid gap-1.5 text-sm font-medium text-[#D4D4D8]">
         Email
         <input name="email" type="email" autoComplete="email" required className={input} placeholder="you@example.com" />
       </label>
-      <label className="grid gap-2 text-sm font-semibold text-[#D4D4D8]">
+      <label className="grid gap-1.5 text-sm font-medium text-[#D4D4D8]">
         Password
         <input name="password" type="password" autoComplete="current-password" required className={input} />
       </label>
@@ -24,7 +24,7 @@ export function LoginForm() {
           {state.error}
         </p>
       )}
-      <button type="submit" disabled={pending} className="btn btn-orange btn-block">
+      <button type="submit" disabled={pending} className="btn btn-orange btn-block text-white">
         {pending ? "Signing in…" : "Sign in"}
       </button>
     </form>

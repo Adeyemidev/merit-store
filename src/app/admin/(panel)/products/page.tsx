@@ -26,10 +26,10 @@ export default async function AdminProductsPage({
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="disp m-0 text-[40px] leading-none font-black uppercase">Products</h1>
-          <p className="mt-2 text-muted">{products.length} in the store</p>
+          <h1 className="disp m-0 text-[13px] md:text-xl leading-none font-bold md:font-black uppercase">Products</h1>
+          <p className="mt-2 text-muted text-xs">{products.length} in the store</p>
         </div>
-        <Link href="/admin/products/new" className="btn btn-orange no-underline">+ Add product</Link>
+        <Link href="/admin/products/new" className=" no-underline btn btn-orange text-white btn-xs">+ Add product</Link>
       </div>
 
       {saved && <p role="status" className="mt-6 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-300">Saved. The shop is updated.</p>}
@@ -41,18 +41,18 @@ export default async function AdminProductsPage({
           No products yet. Tap <span className="font-bold text-white">Add product</span> to create the first one.
         </div>
       ) : (
-        <ul className="mt-8 grid gap-4 p-0">
+        <ul className="mt-4 grid gap-4 p-0">
           {products.map((p) => (
-            <li key={p.id} className="flex list-none flex-wrap items-center gap-4 rounded-3xl border border-[#27272A] bg-[#0D0D0F] p-4">
+            <li key={p.id} className="flex list-none flex-wrap items-center gap-4 rounded-3xl border border-[#27272A] bg-[#0D0D0F] p-3">
               <div className="relative size-[76px] flex-none overflow-hidden rounded-2xl bg-[#18181B]">
                 {p.images[0] && <Image src={p.images[0]} alt="" fill sizes="76px" unoptimized className="object-cover" />}
               </div>
               <div className="min-w-0 flex-[1_1_220px]">
-                <div className="truncate text-lg font-extrabold">{p.name}</div>
-                <div className="mt-1 text-sm text-muted">
-                  {adminCategoryLabel(p.kind)} · <span className="font-bold text-white">{formatNaira(p.price)}</span>
+                <div className="truncate text-xs font-bold">{p.name}</div>
+                <div className=" text-xs  text-muted">
+                  {adminCategoryLabel(p.kind)} · <span className="font-semibold text-white">{formatNaira(p.price)}</span>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
+                <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-semibold">
                   <span className={`rounded-full px-3 py-1 ${p.available ? "bg-green-500/15 text-green-300" : "bg-[#27272A] text-[#A1A1AA]"}`}>
                     {p.available ? "Showing in shop" : "Hidden"}
                   </span>
