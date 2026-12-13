@@ -13,7 +13,7 @@ export function LoginForm() {
     <form action={action} className="mt-8 grid gap-4">
       <label className="grid gap-1.5 text-sm font-medium text-[#D4D4D8]">
         Email
-        <input name="email" type="email" autoComplete="email" required className={input} placeholder="you@example.com" />
+        <input name="email" type="email" autoComplete="email" required className={input} placeholder="you@gmail.com" />
       </label>
       <label className="grid gap-1.5 text-sm font-medium text-[#D4D4D8]">
         Password
