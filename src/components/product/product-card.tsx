@@ -21,9 +21,9 @@ export function ProductCard({ product, artHeight = 260 }: ProductCardProps) {
         )}
         <ProductMedia product={product} />
       </div>
-      <div className="px-6 pt-[22px] pb-2">
-        <div className="over text-" style={{fontSize:11}}>{product.tag}</div>
-        <h3 className="disp mt-2 text-[18px] leading-[1.15] font-extrabold">
+      <div className="px-2 md:px-4 pt-1.5 md:pt-[14px] pb-2">
+        <div className="over " style={{fontSize:11}}>{product.tag}</div>
+        <h3 className="disp md:mt-2 text-xs md:text-[16px] leading-[1.15] font-bold">
           <Link
             href={`/product/${product.slug}`}
             className="text-inherit no-underline after:absolute after:inset-0 after:content-['']"
@@ -31,12 +31,12 @@ export function ProductCard({ product, artHeight = 260 }: ProductCardProps) {
             {product.name}
           </Link>
         </h3>
-        <div className="mt-5 flex items-center justify-between">
-          <span className="disp text-base font-semibold">{formatNaira(product.price)}</span>
+        <div className="mt-3 md:mt-5 flex items-center justify-between">
+          <span className="disp text-xs md:text-[15px] font-medium">{formatNaira(product.price)}</span>
           <AddToCartButton
             slug={product.slug}
             colorId={product.defaultColor}
-            className="relative z-10 flex h-9 cursor-pointer items-center rounded-full bg-white px-5 text-sm font-medium text-ink transition hover:bg-brand"
+            className="relative z-10 flex h-8 md:h-9 cursor-pointer items-center rounded-full bg-white px-3 md:px-5 text-sm font-medium text-ink transition hover:bg-brand"
           />
         </div>
       </div>

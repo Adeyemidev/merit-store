@@ -144,7 +144,7 @@ export function ShopBrowser() {
                 </button>
               ))}
             </div>
-            <div className="text-[13px] font-medium text-muted" aria-live="polite">
+            <div className="text-10 md:text-[13px] font-medium text-muted" aria-live="polite">
               {itemCount} {itemCount === 1 ? "product" : "products"}
             </div>
           </div>
