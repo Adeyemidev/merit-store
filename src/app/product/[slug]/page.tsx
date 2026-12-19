@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           <SectionHeading eyebrow="Complete the set" title="Pairs well with." action={{ href: "/shop", label: "Shop all →" }} />
           <div className="g4">
             {related.map((p) => (
-              <ProductCard key={p.slug} product={p} artHeight={240} />
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         </div>

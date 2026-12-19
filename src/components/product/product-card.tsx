@@ -6,14 +6,13 @@ import { ProductMedia } from "./product-media";
 
 interface ProductCardProps {
   product: Product;
-  artHeight?: number;
   priority?: boolean;
 }
 
-export function ProductCard({ product, artHeight = 260 }: ProductCardProps) {
+export function ProductCard({ product}: ProductCardProps) {
   return (
     <article className="card pc relative flex flex-col overflow-hidden">
-      <div className="art-glow relative flex items-center justify-center" style={{ height: artHeight }}>
+      <div className="art-glow relative flex h-[180px] items-center justify-center md:h-[230px]">
         {product.badge && (
           <span className="absolute top-[18px] left-[18px] z-10 rounded-[10px] bg-white px-3 py-[7px] text-xs font-extrabold tracking-[.05em] text-ink uppercase">
             {product.badge}

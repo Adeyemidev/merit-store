@@ -135,7 +135,7 @@ export default async function AdultTabletPage() {
             ))}   
             {adultTablets.map((t) => (
               <article key={t.slug} className="card pc relative flex flex-col overflow-hidden">
-                <div className="art-glow relative flex h-[260px] items-center justify-center">
+                <div className="art-glow relative flex h-[180px] md:h-[230px] items-center justify-center">
                   {t.badge && (
                     <span className="absolute top-[18px] left-[18px] rounded-[10px] bg-white px-3 py-[7px] text-xs font-extrabold tracking-[.05em] text-ink uppercase">
                       {t.badge}

@@ -6,7 +6,7 @@ import type { AdultTablet } from "@/data/adult-tablets";
 export function AdultTabletCard({ tablet }: { tablet: AdultTablet }) {
   return (
     <article className="card pc relative flex flex-col overflow-hidden">
-      <div className="art-glow relative flex h-[260px] items-center justify-center">
+      <div className="art-glow relative flex h-[180px] md:h-[230px] items-center justify-center">
         <AdultTabletArt
           body={tablet.body}
           stylus={tablet.stylus}

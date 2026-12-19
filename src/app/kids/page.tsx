@@ -11,6 +11,7 @@ import { getCatalog } from "@/lib/catalog";
 import { formatNaira } from "@/lib/format";
 import { GENERAL_ENQUIRY, whatsappUrl } from "@/lib/whatsapp";
 import type { IconName } from "@/types";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Kids Zone",
@@ -90,17 +91,18 @@ export default async function KidsPage() {
           <div className="g3">
             {pads.map((p) => (
               <article key={p.slug} className="pc relative flex flex-col overflow-hidden rounded-[36px] border border-[#E7E2DA] bg-white text-ink">
-                 <svg viewBox="0 0 320 264" width="100%" role="img" aria-label={p.name} className="block">
-                  <rect width="320" height="264" fill={p.panel} />
-                  <circle cx="268" cy="44" r="30" fill="#FFFFFF" opacity=".6" />
-                  <g transform="translate(30,32)">
-                    <rect x="10" y="10" width="240" height="180" rx="28" fill={p.body} />
-                    <rect x="26" y="26" width="208" height="148" rx="16" fill="#1F1F23" />
-                    <circle cx="190" cy="64" r="18" fill="#FF5A00" />
-                    <path d="M26 150 Q80 96 126 138 T234 126 V174 H26 Z" fill="#F4F4F5" />
-                    <path d="M62 62 l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FF7A2E" />
-                  </g>
-                </svg>
+                <div className="relative h-[180px] bg-ink md:h-[230px]">
+  {p.images?.[0] && (
+    <Image
+      src={p.images[0]}
+      alt={p.name}
+      fill
+      sizes="(max-width: 768px) 90vw, 360px"
+      unoptimized
+      className="object-cover"
+    />
+  )}
+</div> 
                 <div className="px-[14px] pt-[10px] pb-[10px]">
                   <div className="over over-ink -mb-1" style={{ fontSize: '10px' }}>
                     {p.age}

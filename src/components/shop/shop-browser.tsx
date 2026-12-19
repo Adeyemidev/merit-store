@@ -87,9 +87,10 @@ export function ShopBrowser() {
           aria-hidden="true"
           className="disp pointer-events-none absolute -top-[30px] -right-2.5 text-[320px] leading-none font-black tracking-[-.06em] text-white/[.04] select-none max-md:hidden"
         >
+
           SHOP
         </div>
-        <div className="wrap relative py-10">
+        <div className="wrap relative pt-10 pb-4 ">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <Link href="/" className="no-underline hover:text-white">Home</Link> &nbsp;/&nbsp;{" "}
             <span className="font-semibold text-white">Shop All</span>
@@ -101,28 +102,28 @@ export function ShopBrowser() {
           <h1 className="disp mt-4  text-[clamp(30px,7vw,50px)] leading-[.92] font-black uppercase">
             Shop<span className="text-brand"> all gear.</span>
           </h1>
-          <p className="mt-2 max-w-[600px] text-sm md:text-base leading-[1.6] text-muted">
+          <p className="mt-2 max-w-[600px] text-xs md:text-base leading-[1.6] text-muted">
             Original PS5 &amp; PS4 controllers, PlayStation titles, rugged kids pads and gaming gadgets.
           </p>
           </div>
 
           <div>
-          <form role="search" className="mt-6  flex max-w-[720px] max-md:flex-wrap gap-3" onSubmit={(e) => e.preventDefault()}>
+          <form role="search" className="mt-6 md:mt-0 flex max-w-[720px] gap-1 md:gap-3" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="q-shop" className="sr-only">Search products</label>
             <input
               id="q-shop"
               type="search"
               defaultValue={query}
               onChange={(e) => update({ q: e.target.value })}
-              placeholder="Search controllers, games, pads…"
-              className="h-[58px] flex-[1_1_300px] rounded-full border border-line-2 bg-surface px-[26px] text-sm font-medium text-white outline-none focus:border-brand"
+              placeholder="Search Gadgets…"
+              className="h-[32px] md:h-[42px] md:flex-[1_1_300px] rounded-full border border-line-2 bg-surface px-3 md:px-[26px] text-[12px] md:text-[13px] font-medium text-white outline-none focus:border-brand"
             />
             <label htmlFor="s-shop" className="sr-only">Sort by</label>
             <select
               id="s-shop"
               value={sort}
               onChange={(e) => update({ sort: e.target.value })}
-              className="h-[58px] rounded-full border border-line-2 bg-surface px-2 text-[13px] font-medium text-white "
+              className="h-[32px] md:h-[42px] rounded-full border border-line-2 bg-surface px-3 text-[11px] md:text-[13px] font-medium text-white "
             >
               {sorts.map((s) => (
                 <option key={s.id} value={s.id}>{s.label}</option>
@@ -134,17 +135,17 @@ export function ShopBrowser() {
         </div>
       </section>
 
-      <section className="pt-9 pb-6">
+      <section className="pt-6 pb-6">
         <div className="wrap">
           <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter by category">
               {shopCategories.map((c) => (
-                <button key={c.id} type="button" className="fc"  aria-pressed={category === c.id} onClick={() => update({ category: c.id })}>
+               <button key={c.id} type="button" className="fc"  aria-pressed={category === c.id} onClick={() => update({ category: c.id })}>
                   {c.label}
                 </button>
               ))}
             </div>
-            <div className="text-10 md:text-[13px] font-medium text-muted" aria-live="polite">
+            <div className="text-[11px] md:text-[13px] font-medium text-muted" aria-live="polite">
               {itemCount} {itemCount === 1 ? "product" : "products"}
             </div>
           </div>

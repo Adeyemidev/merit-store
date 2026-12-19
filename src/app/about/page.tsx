@@ -39,7 +39,7 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(55% 70% at 80% 20%,rgba(255,90,0,.22),transparent 70%)" }} />
-        <div className="wrap relative flex flex-wrap items-center gap-12 py-10 max-md:py-14">
+        <div className="wrap relative flex flex-wrap py-8 gap-12 max-md:py-14">
           <div className="min-w-0 flex-[1_1_520px]">
             <span className="pill">About Merit</span>
             <h1 className="disp mt-8 text-[clamp(20px,7vw,50px)] leading-[.92] font-black uppercase">
